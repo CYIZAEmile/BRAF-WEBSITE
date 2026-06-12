@@ -19,7 +19,7 @@ const HeroSection = ({ onStartQuiz }: { onStartQuiz: () => void }) => {
           <span className="text-accent"> Hidden Talent</span>
         </h1>
         <p className="text-primary-foreground/70 text-lg md:text-xl max-w-xl mx-auto mb-10 leading-relaxed">
-          BRAF Ltd detects youths' talents, develops them, and turns them into real income. Take our free 5-question quiz to find the perfect class.
+          BRAF Ltd detects youth talent, develops it, and turns it into real income. Take our free 5-question quiz to find the perfect class.
         </p>
         <div className="flex flex-col sm:flex-row gap-4 justify-center">
           <Button variant="hero" size="lg" onClick={onStartQuiz} className="text-base px-8 py-6">
