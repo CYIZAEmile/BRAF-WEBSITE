@@ -5,6 +5,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { LogOut, Trash2, Loader2, RefreshCw, Download } from "lucide-react";
 import brafLogo from "@/assets/braf-logo.jpeg";
+import { serializeCsvRow } from "@/lib/csv";
 
 interface Enquiry {
   id: string;
@@ -56,10 +57,10 @@ const Admin = () => {
       e.full_name,
       e.email,
       e.talent_result,
-      `"${e.answers.join(", ")}"`,
+      e.answers.join(", "),
       new Date(e.created_at).toLocaleDateString(),
     ]);
-    const csv = [headers.join(","), ...rows.map((r) => r.join(","))].join("\n");
+    const csv = [serializeCsvRow(headers), ...rows.map(serializeCsvRow)].join("\n");
     const blob = new Blob([csv], { type: "text/csv" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
